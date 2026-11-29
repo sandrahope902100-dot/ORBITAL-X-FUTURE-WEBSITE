@@ -1,7 +1,7 @@
 # ORBITAL X FUTURE — Launch Readiness Checklist
 
-**Review date:** 28 November 2026  
-**Current decision:** Pre-launch information and enquiry website only. The directory and paid advertising service are not live.
+**Review date:** 29 November 2026  
+**Current decision:** Controlled directory application intake is open for Founder review. Public paid listings and paid advertising are not yet approved for launch.
 
 This checklist is a go/no-go control. A checked box means evidence exists; it must not be checked merely because a task has been discussed.
 
@@ -19,7 +19,7 @@ This checklist is a go/no-go control. A checked box means evidence exists; it mu
 ## B. Directory product — NOT COMPLETE
 - [x] Create Supabase storage for private business applications and approved public listings.
 - [x] Add public search across business/service text, category and city/country, category/location filters and 12-item pagination. [ ] Complete live browser/Android QA.
-- [x] Build the business submission form with separate privacy and publication consent. [ ] Complete live browser/Android form testing; applications remain closed.
+- [x] Build the business submission form with separate privacy, publication and subscription-terms consent. [ ] Complete live browser/Android form testing; controlled application intake is open.
 - [x] Add a SECURITY INVOKER readiness RPC that checks public-schema tables, anonymous insert grants, private-field read restrictions, RLS policies and the rate-limit trigger. Founder authorization is checked separately by the founder RPC and review RPC.
 - [x] Add duplicate protection for the same normalized contact email and business name while pending/approved. [ ] Add independent business-claim ownership verification; the authority checkbox is a declaration only.
 - [x] Build a founder-only review queue with approve/publish, request-changes and reject actions. Request-changes and rejection require a private reason; a stale changes-requested record cannot be approved.
@@ -45,7 +45,7 @@ This checklist is a go/no-go control. A checked box means evidence exists; it mu
 ## D. Privacy, security and trust
 - [x] Founder-only admin login and business application/review interfaces are implemented; Supabase is active, founder is confirmed/allowlisted and core database workflow tests passed. Dashboard now verifies the founder allowlist through RPC. [ ] Test actual dashboard sign-in and queue UI.
 - [x] No public customer account system, checkout or subscription management is implemented.
-- [x] General contact route is an email link; business application form is intentionally disabled pending live browser/Android acceptance testing. Visitors are warned not to send sensitive data.
+- [x] General contact route is an email link; business application intake is open for controlled Founder review. Submissions are not automatically approved or published. [ ] Complete live browser/Android acceptance testing. Visitors are warned not to send sensitive data.
 - [ ] Verify public Auth sign-ups are disabled in Supabase Authentication settings.
 - [ ] Enable leaked-password protection if the Supabase plan supports it; current security advisor reports it disabled. Supabase documents this feature as Pro plan and above; if this project is on Free, use the strongest available password policy and keep the founder password strong.
 - [ ] Decide what personal/business data will be collected when the directory launches and collect only what is necessary.
@@ -83,8 +83,8 @@ This checklist is a go/no-go control. A checked box means evidence exists; it mu
 5. [x] Role-based database test: anonymous insert permitted; anonymous read and mutation privileges denied. [ ] Repeat through the actual public form in a separate/private browser.
 6. [x] Synthetic database transaction test: founder approval created one public listing while private applicant fields remained in the private submissions table; test was rolled back. [ ] Verify the same through the live UI.
 7. [x] Synthetic database transaction tests confirmed request-changes and rejection create no public listing; tests were rolled back.
-8. [x] Test records were rolled back; live database currently contains zero submissions and zero listings.
-9. [ ] Keep applications closed until all browser/device checks and legal/operational gates pass.
+8. [x] Synthetic test records were rolled back; the 29 November live recheck found one rejected application and zero public listings.
+9. [ ] Keep intake in controlled review-only mode; do not promise publication or activate paid listings until browser/device, payment-operations and legal/operational gates pass.
 
 ## Go-live rule
-The website may currently be used to explain the venture and invite voluntary email enquiries. Do not publish directory entries, accept listing applications, take payments, promise advertising delivery, or sell Sasha AI for business use until the relevant sections above are completed and tested. The founder should approve final prices, legal terms and all customer-facing commitments before activation.
+The website may receive directory applications and the Founder may review them. Do not treat an application or approval as a public listing. Do not activate paid listings, accept or confirm payments, promise advertising delivery, or sell Sasha AI for business use until the relevant browser/device, payment, privacy, legal and operational gates are completed. The Founder must approve final prices, legal terms and all customer-facing commitments before commercial activation.

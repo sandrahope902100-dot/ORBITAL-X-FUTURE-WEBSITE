@@ -2,7 +2,7 @@
 
 **Audit date:** 28 November 2026  
 **Scope:** ORBITAL X FUTURE public website, directory submission/review workflow, Supabase setup code, founder/admin area, pricing and customer operations, Sasha AI application, deployment configuration, privacy and launch controls.  
-**Decision:** **Pre-launch only. Not ready to accept directory applications, take payments, or sell Sasha AI as a business service.** Sasha AI may be shown only as a supervised demonstration with its prototype/privacy notice.
+**Historical decision (28 November):** Pre-launch only. This baseline is superseded by the dated 29 November recheck in section 10. Controlled directory application intake is now open; paid publication and commercial Sasha AI deployment remain gated.
 
 This document separates source-code review from live acceptance testing. A file existing in GitHub or a deployment showing “live” is not proof that the feature works end to end.
 
@@ -180,3 +180,35 @@ This document separates source-code review from live acceptance testing. A file 
 9. **Only after all relevant gates pass:** open applications; only later consider paid placements or a supervised business pilot.
 
 **No new feature work should begin until the earlier gates above are closed.** This is the controlling audit document; update it only when a test result or configuration change is evidenced.
+
+
+## 10. Recheck — 29 November 2026
+
+This recheck supersedes earlier statements in this historical audit that directory applications were closed.
+
+### Directory intake and access controls
+- Controlled public application intake is enabled in `assets/directory.js` (`APPLICATIONS_OPEN=true`), and the live Supabase `directory_portal_ready()` check returns true.
+- The live database grants anonymous INSERT only on applicant-controlled columns. Anonymous SELECT, UPDATE and DELETE access to private submissions is denied; anonymous users cannot set status, review notes, reviewer identity or submission timestamps. Row-level security remains enabled.
+- A synthetic insert under the `anon` database role succeeded with the same no-returning behavior used by the public form, inside a transaction that was rolled back. No synthetic row was retained.
+- Founder Auth identity is confirmed and allowlisted; a verified TOTP factor exists and the database currently reports one AAL2 session. This is not a substitute for a live Android Chrome dashboard sign-in test.
+- Current live counts: one rejected application, zero published business listings. No public listing is currently active.
+- The review workflow moves an approval to `approved_pending_payment`; it does not publish. The payment-confirmation function requires payment instructions to have been sent and a verified reference, then activates the listing for one month. Renewal is a separate Founder-confirmed process.
+- Still pending: actual Android/Chrome application submission, Founder dashboard sign-in and queue actions, request-changes/reject/approve journey, payment-instruction drafting, payment confirmation, publication, hide/republish, renewal and expiry acceptance tests.
+
+### Supabase security recheck
+- Security advisor: one warning remains — leaked-password protection is disabled.
+- Health advisor: no findings.
+- Do not grant anonymous SELECT on private application data as a workaround for any insert issue. The public form uses a minimal-return insert; a test using SQL `RETURNING` was correctly denied because anonymous users have no read permission.
+
+### Sasha AI
+- Render confirms the latest deployment is live: `dep-dc679ugu01pc73bf2fug`, completed 29 November 2026 at 18:55:28 UTC. The service remains on the Free plan, one instance, manual deploy, and no configured health-check path.
+- The latest successful public smoke workflow passed four checks: homepage HTML, security headers, health endpoint and public-configuration privacy. This does not certify provider uptime, response quality, voice, Android microphone behavior or commercial readiness.
+- Render logs include successful Gemini primary-model connections and completed text responses on 29 November before the latest redeploy. Fish Audio voice has not been independently verified in this recheck.
+- Business profile is not configured. Sasha remains a supervised demonstration prototype, not a multi-business service. Authentication, tenant separation, customer accounts, billing, CRM, lead capture and human handoff are not production features.
+- The Fish Audio free-access end date recorded in the product audit is 30 November 2026; confirm provider terms and a sustainable voice option before relying on voice from 1 December.
+
+### Current release gates
+1. Complete the live directory browser/device acceptance tests while keeping intake restricted to applications and Founder review.
+2. Complete Sasha's live text, voice, microphone, error-recovery, privacy and mobile acceptance tests; do not represent smoke checks as product certification.
+3. Resolve the remaining privacy/retention, abuse-protection, business identity, payment, refund, tax and legal-review gates before commercial activation.
+4. Keep Sasha supervised and avoid confidential customer data until its provider/data-handling and business-isolation controls are approved.
