@@ -177,7 +177,7 @@ This document separates source-code review from live acceptance testing. A file 
 6. **Provider/privacy decisions:** confirm Gemini account tier and data handling; recheck Fish Audio terms before 1 December 2026; decide fallback.
 7. **Operational controls:** tracked listing reports and founder moderation are implemented; define retention/deletion schedule and response-time standard, then complete live browser/device acceptance tests. Duplicate prevention, public expiry and founder hide/republish/renew controls are implemented.
 8. **Legal and commercial preparation:** legal review, business identity, address, customer order, tax, payment, cancellation/refund and advertising delivery terms.
-9. **Only after all relevant gates pass:** open applications; only later consider paid placements or a supervised business pilot.
+9. **Only after all relevant gates pass:** move from controlled intake and Founder review into paid listing publication; only later consider paid placements or a supervised Sasha AI business pilot.
 
 **No new feature work should begin until the earlier gates above are closed.** This is the controlling audit document; update it only when a test result or configuration change is evidenced.
 
