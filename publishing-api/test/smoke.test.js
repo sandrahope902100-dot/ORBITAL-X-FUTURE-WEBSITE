@@ -15,6 +15,7 @@ test("sandbox checkout requires server-side Supabase and PayPal credentials", ()
     PAYPAL_CLIENT_ID: "client",
     PAYPAL_CLIENT_SECRET: "secret",
     PAYPAL_WEBHOOK_ID: "webhook",
+    PUBLISHING_CHECKOUT_ENABLED: "true",
     PAYPAL_ENV: "sandbox"
   });
   assert.equal(status.checkoutEnabled, true);
@@ -27,6 +28,7 @@ test("live checkout is blocked unless explicitly enabled", () => {
     PAYPAL_CLIENT_ID: "client",
     PAYPAL_CLIENT_SECRET: "secret",
     PAYPAL_WEBHOOK_ID: "webhook",
+    PUBLISHING_CHECKOUT_ENABLED: "true",
     PAYPAL_ENV: "live"
   });
   assert.equal(status.checkoutEnabled, false);
