@@ -23,4 +23,91 @@
 <section class="note"><strong>How purchasing will work</strong><br>When the shop launches, each publication will have a clear description, format and price. Orders will only open after secure checkout and automatic file delivery have been tested. No payments are being accepted on this page.</section>
 </main>
 <footer class="wrap"><span>© <span id="year">2026</span> ORBITAL PUBLISHING</span><span>Published by ORBITAL X FUTURE · <a href="https://orbital-x-future.onrender.com/">Company website</a></span></footer>
-</body></html>
+
+<script>
+(() => {
+  const API = "https://orbital-publishing-api-main.onrender.com";
+  const state = document.getElementById("catalogue-state");
+  const grid = document.getElementById("catalogue-grid");
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const message = (html) => { state.hidden = false; state.innerHTML = html; };
+  const params = new URLSearchParams(location.search);
+
+  async function finishReturn() {
+    if (params.get("payment") === "cancel") {
+      message('<div><div class="tag">Checkout cancelled</div><h3>No order was completed</h3><p>You can return to the catalogue when you are ready.</p></div>');
+      history.replaceState({}, "", location.pathname + "#store");
+      return true;
+    }
+    if (params.get("payment") !== "return") return false;
+    const orderId = params.get("order") || "";
+    const tokenKey = "orbital_order_token_" + orderId;
+    const token = sessionStorage.getItem(tokenKey);
+    message('<div><div class="tag">Payment confirmation</div><h3>Checking your order securely…</h3><p>Please keep this page open while we confirm payment and prepare your download.</p></div>');
+    try {
+      if (!token) throw new Error("This browser session no longer has the secure order key. Contact orbitalxfuture@gmail.com with your PayPal receipt for help.");
+      const response = await fetch(API + "/api/orders/" + encodeURIComponent(orderId) + "/capture", {
+        method: "POST", headers: { "Content-Type": "application/json", "X-Order-Token": token }, body: "{}"
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "We could not confirm this order yet.");
+      sessionStorage.removeItem(tokenKey);
+      if (!/^https:\/\//i.test(data.downloadUrl || "")) throw new Error("The download link was not valid. Please contact support.");
+      message('<div><div class="tag">Payment confirmed</div><h3>Your publication is ready</h3><p>Your secure download link expires in 10 minutes. Save your file to your device after opening it.</p><a class="soon" style="text-decoration:none;display:inline-block" rel="noopener" href="' + esc(data.downloadUrl) + '">Download your publication ↗</a></div>');
+    } catch (error) {
+      message('<div><div class="tag">Order support</div><h3>We need to check this order</h3><p>' + esc(error.message) + '</p><p>Contact <a href="mailto:orbitalxfuture@gmail.com">orbitalxfuture@gmail.com</a>.</p></div>');
+    }
+    history.replaceState({}, "", location.pathname + "#store");
+    return true;
+  }
+
+  async function loadCatalogue() {
+    if (await finishReturn()) return;
+    try {
+      const [statusResponse, catalogueResponse] = await Promise.all([
+        fetch(API + "/api/status", { cache: "no-store" }),
+        fetch(API + "/api/catalog", { cache: "no-store" })
+      ]);
+      if (!statusResponse.ok || !catalogueResponse.ok) throw new Error("Store status is temporarily unavailable.");
+      const status = await statusResponse.json();
+      const data = await catalogueResponse.json();
+      const products = Array.isArray(data.products) ? data.products : [];
+      if (!products.length) {
+        message('<div><div class="tag">Opening collection</div><h3>Our first release is being prepared</h3><p>We are finishing the publication files and checkout tests. No payments are being accepted yet.</p></div><span class="soon">Coming soon</span>');
+        return;
+      }
+      state.hidden = true;
+      grid.hidden = false;
+      grid.innerHTML = products.map(p => {
+        const price = new Intl.NumberFormat("en-JM", { style: "currency", currency: p.currency }).format(Number(p.price));
+        return '<article class="card"><div><div class="tag">Digital publication</div><h3>' + esc(p.title) + '</h3><p>' + esc(p.subtitle || p.description || "") + '</p><h3>' + esc(price) + '</h3></div>' +
+          (status.checkoutEnabled ? '<form class="buy-form" data-slug="' + esc(p.slug) + '"><label style="display:block;font-size:12px;color:#a8b5c8;margin:14px 0 6px" for="email-' + esc(p.slug) + '">Email for your order</label><input required type="email" maxlength="254" id="email-' + esc(p.slug) + '" placeholder="you@example.com" style="width:100%;padding:13px;border:1px solid #41556c;border-radius:10px;background:#080d18;color:#fff"><button type="submit" style="margin-top:12px;background:#68c8ff;color:#07111d;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer">Buy securely with PayPal</button><p class="form-message" role="status"></p></form>' :
+          '<span class="soon">Checkout not enabled yet</span>') + '</article>';
+      }).join("");
+      grid.querySelectorAll(".buy-form").forEach(form => form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = form.querySelector("button");
+        const output = form.querySelector(".form-message");
+        button.disabled = true; button.textContent = "Preparing secure checkout…";
+        try {
+          const response = await fetch(API + "/api/orders", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ productSlug: form.dataset.slug, email: form.querySelector("input").value })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Checkout is unavailable.");
+          sessionStorage.setItem("orbital_order_token_" + result.orderId, result.orderToken);
+          location.href = result.approvalUrl;
+        } catch (error) {
+          output.textContent = error.message;
+          button.disabled = false; button.textContent = "Try again";
+        }
+      }));
+    } catch (error) {
+      message('<div><div class="tag">Store status</div><h3>Catalogue temporarily unavailable</h3><p>' + esc(error.message) + ' Please try again shortly.</p></div>');
+    }
+  }
+  loadCatalogue();
+})();
+</script>
+\n</body></html>
