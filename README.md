@@ -16,6 +16,17 @@ Responsive static website for ORBITAL X FUTURE, an independent technology ventur
 
 The public website explains the venture, Sasha AI and the proposed directory. The directory UI and backend workflow are implemented, but this does not mean the service is ready to accept customers. The live Android/browser application submission and reporting journeys still require end-to-end acceptance testing before applications are opened.
 
+## ORBITAL PUBLISHING
+
+- Public information page: https://orbital-x-future.onrender.com/publishing/
+- Parent website navigation and sitemap link to the publishing page.
+- The storefront is pre-launch only. It does not accept orders or payments.
+- First planned catalogue: original fiction, beginning with a short-story collection.
+- PayPal Jamaica advertises merchant checkout, but account-specific Business/API eligibility and settlement setup must be confirmed before integration.
+- A static HTML page cannot securely verify payments or authorise paid downloads. Server-side payment capture/webhook verification and private file storage are required.
+- See [publishing/LAUNCH-CHECKLIST.md](publishing/LAUNCH-CHECKLIST.md) for payment, security, privacy and release gates.
+- Do not enable checkout until all listed tests pass.
+
 ## Directory workflow implemented
 
 **Do not run `admin/setup.sql`.** It is a historical bootstrap file and has been disabled because it predates the current AAL2 and payment controls. Re-running it would overwrite the founder MFA check and re-grant anonymous application inserts. Use `admin/verify.sql` for read-only checks; the live database's migration history is authoritative.
