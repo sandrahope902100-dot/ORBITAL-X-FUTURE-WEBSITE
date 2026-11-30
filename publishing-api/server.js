@@ -1,6 +1,7 @@
 import http from "node:http";
 import { URL } from "node:url";
 import { Buffer } from "node:buffer";
+import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 
 const PORT = Number(process.env.PORT || 10000);
 const SITE_ORIGIN = process.env.SITE_ORIGIN || "https://orbital-x-future.onrender.com";
@@ -17,6 +18,7 @@ export function configStatus(env = process.env) {
   if (!env.PAYPAL_CLIENT_ID) missing.push("PAYPAL_CLIENT_ID");
   if (!env.PAYPAL_CLIENT_SECRET) missing.push("PAYPAL_CLIENT_SECRET");
   if (!env.PAYPAL_WEBHOOK_ID) missing.push("PAYPAL_WEBHOOK_ID");
+  if (env.PUBLISHING_CHECKOUT_ENABLED !== "true") missing.push("PUBLISHING_CHECKOUT_ENABLED");
   if (env.PAYPAL_ENV === "live" && env.PAYPAL_LIVE_ENABLED !== "true") missing.push("PAYPAL_LIVE_ENABLED");
   return { configured: missing.length === 0, checkoutEnabled: missing.length === 0, missing };
 }
@@ -100,11 +102,11 @@ async function createDownloadUrl(order) {
   });
   const signedPath = signed?.signedURL || signed?.signedUrl;
   if (!signedPath) throw new Error("Could not create secure download");
-  await supa("/rest/v1/orbital_orders?id=eq." + encodeURIComponent(order.id), {
-    method: "PATCH",
-    headers: { Prefer: "return=minimal" },
-    body: JSON.stringify({ download_count: order.download_count + 1, last_download_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+  const claimed = await supa("/rest/v1/rpc/orbital_claim_download", {
+    method: "POST",
+    body: JSON.stringify({ p_order_id: order.id })
   });
+  if (!Array.isArray(claimed) || !claimed.length) throw new Error("Download limit reached");
   return signedPath.startsWith("http") ? signedPath : process.env.SUPABASE_URL.replace(/\/$/, "") + "/storage/v1" + signedPath;
 }
 async function findOrderById(id) {
@@ -144,7 +146,7 @@ function rateLimited(req) {
 }
 async function handle(req, res) {
   cors(req, res);
-  if (req.method === "OPTIONS") return json(res, 204, {});
+  if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
   const url = new URL(req.url, "http://localhost");
   if (req.method === "GET" && url.pathname === "/healthz") return json(res, 200, { ok: true, service: "orbital-publishing-api" });
   if (req.method === "GET" && url.pathname === "/api/status") {
@@ -166,9 +168,11 @@ async function handle(req, res) {
     const products = await supa("/rest/v1/orbital_products?slug=eq." + encodeURIComponent(slug) + "&status=eq.published&select=id,slug,title,price,currency,file_bucket,file_path");
     const product = products?.[0];
     if (!product || !product.file_path) return json(res, 404, { error: "This publication is not available for purchase." });
+    const orderToken = randomBytes(32).toString("hex");
+    const orderTokenHash = createHash("sha256").update(orderToken).digest("hex");
     const created = await supa("/rest/v1/orbital_orders", {
       method: "POST", headers: { Prefer: "return=representation" },
-      body: JSON.stringify({ product_id: product.id, buyer_email: email, amount: product.price, currency: product.currency, status: "pending" })
+      body: JSON.stringify({ product_id: product.id, buyer_email: email, amount: product.price, currency: product.currency, status: "pending", order_token_hash: orderTokenHash })
     });
     const order = created?.[0];
     if (!order) throw new Error("Could not create order");
@@ -194,7 +198,7 @@ async function handle(req, res) {
         method: "PATCH", headers: { Prefer: "return=minimal" },
         body: JSON.stringify({ paypal_order_id: ppOrder.id, updated_at: new Date().toISOString() })
       });
-      return json(res, 200, { orderId: order.id, paypalOrderId: ppOrder.id, approvalUrl: approval });
+      return json(res, 200, { orderId: order.id, orderToken, paypalOrderId: ppOrder.id, approvalUrl: approval });
     } catch (error) {
       await supa("/rest/v1/orbital_orders?id=eq." + encodeURIComponent(order.id), {
         method: "PATCH", headers: { Prefer: "return=minimal" },
@@ -208,6 +212,13 @@ async function handle(req, res) {
     if (!configStatus().checkoutEnabled) return json(res, 503, { error: "Checkout is not configured yet." });
     const order = await findOrderById(captureMatch[1]);
     if (!order || !order.paypal_order_id) return json(res, 404, { error: "Order not found." });
+    const suppliedToken = String(req.headers["x-order-token"] || "");
+    const suppliedHash = createHash("sha256").update(suppliedToken).digest("hex");
+    const storedHash = String(order.order_token_hash || "");
+    if (!suppliedToken || !storedHash || suppliedHash.length !== storedHash.length ||
+        !timingSafeEqual(Buffer.from(suppliedHash), Buffer.from(storedHash))) {
+      return json(res, 403, { error: "Order access could not be verified." });
+    }
     if (order.status === "refunded" || order.status === "failed") return json(res, 409, { error: "This order cannot be delivered." });
     if (order.status === "paid") return json(res, 200, { downloadUrl: await createDownloadUrl(order) });
     const ppOrder = await paypal("/v2/checkout/orders/" + encodeURIComponent(order.paypal_order_id) + "/capture", "POST", {}, order.id + "-capture");
@@ -235,7 +246,12 @@ async function handle(req, res) {
         body: JSON.stringify({ event_id: eventId, event_type: String(event.event_type || "unknown") })
       });
     } catch {
-      return json(res, 200, { received: true, duplicate: true });
+      const prior = await supa("/rest/v1/orbital_webhook_events?event_id=eq." + encodeURIComponent(eventId) + "&select=processing_status");
+      if (prior?.[0]?.processing_status === "processed") return json(res, 200, { received: true, duplicate: true });
+      await supa("/rest/v1/orbital_webhook_events?event_id=eq." + encodeURIComponent(eventId), {
+        method: "PATCH", headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ processing_status: "received" })
+      });
     }
     if (event.event_type === "PAYMENT.CAPTURE.COMPLETED") {
       const ppOrderId = event.resource?.supplementary_data?.related_ids?.order_id;
