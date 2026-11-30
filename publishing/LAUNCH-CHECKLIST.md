@@ -65,3 +65,14 @@ Do not enable a purchase button until every gate below has passed:
 - [ ] Complete end-to-end Android customer testing before launch.
 
 **Go-live rule:** No sale is accepted until payment verification, private delivery, refund handling and the full Android customer journey have passed documented tests.
+
+## API deployment details
+
+- Render service: `orbital-publishing-api-main` (Free plan, Virginia region).
+- API URL: https://orbital-publishing-api-main.onrender.com/
+- Health route: `/healthz`; configuration route: `/api/status`; catalogue route: `/api/catalog`.
+- Dedicated deploy branch: `publishing-api-deploy`; the public OXF static site remains on `main`.
+- A first, misconfigured Render service (`orbital-publishing-api`) was created during setup and its build failed; the working service above is the one connected to the storefront. Remove the unused failed service from Render when convenient.
+- Checkout is intentionally disabled until secrets, product file, price, merchant approval and end-to-end tests are complete.
+- There is no customer email delivery/recovery yet; buyers receive a time-limited link on the PayPal return page.
+- See [ENV-SETUP.md](ENV-SETUP.md) for the safe credential and webhook setup procedure.
