@@ -69,7 +69,7 @@ export async function handlePublishingAdmin(req, res, url, helpers) {
       const type = String(req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
       const name = String(url.searchParams.get("name") || "").trim().toLowerCase();
       const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-      if (!extensions[type] || !new RegExp("^[a-z0-9][a-z0-9-]{1,90}\\\\." + extensions[type] + "$").test(name)) {
+      if (!extensions[type] || !/^[a-z0-9][a-z0-9-]{1,90}\.(jpg|png|webp)$/.test(name) || !name.endsWith("." + extensions[type])) {
         reply(res, 400, { error: "Upload a JPG, PNG or WebP cover using a valid publication filename." }); return true;
       }
       const chunks = []; let size = 0;
