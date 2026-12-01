@@ -52,3 +52,16 @@ body{background-image:radial-gradient(ellipse at 92% 4%,rgba(23,56,47,.20),trans
 .sasha-section{background:radial-gradient(ellipse at 23% 50%,#123354 0,transparent 35%),radial-gradient(ellipse at 90% 90%,rgba(23,56,47,.24),transparent 32%),#0b1321}
 footer{border-top-color:rgba(215,189,135,.22)}
 @media(max-width:700px){.seasonal-greeting{font-size:8px;letter-spacing:.8px;gap:8px;max-width:100%;}}
+
+
+/* CHRISTMAS EXPERIENCE — visible seasonal treatment across the full venture */
+main{position:relative}
+main:before{content:"✦  MERRY CHRISTMAS FROM ORBITAL X FUTURE  ·  IDEAS THAT SHINE ALL SEASON  ✦";position:absolute;z-index:4;top:76px;left:0;right:0;min-height:38px;display:flex;align-items:center;justify-content:center;padding:8px 16px;background:linear-gradient(90deg,#123b2d 0%,#6b303b 50%,#123b2d 100%);border-top:1px solid rgba(235,211,160,.48);border-bottom:1px solid rgba(235,211,160,.48);color:#f3dfb4;font:10px 'DM Mono',monospace;letter-spacing:2px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.seasonal-greeting{font-size:11px;padding:11px 17px;letter-spacing:1.6px;border-color:rgba(226,190,119,.62);background:linear-gradient(100deg,rgba(18,72,48,.82),rgba(104,43,53,.72),rgba(18,72,48,.82));box-shadow:0 8px 30px rgba(0,0,0,.24),0 0 24px rgba(215,189,135,.10)}
+.hero{background-image:radial-gradient(ellipse at 76% 48%,rgba(16,43,75,.9) 0,transparent 35%),radial-gradient(ellipse at 12% 88%,rgba(23,80,49,.34),transparent 34%),radial-gradient(ellipse at 88% 18%,rgba(113,47,58,.22),transparent 27%),linear-gradient(120deg,#070b14,#091426 65%,#060a12)}
+.hero:after{content:"🎄  ✦  ❄";right:8%;top:17%;color:#e5c98e;font-size:clamp(36px,5vw,66px);letter-spacing:10px;opacity:.9;text-shadow:0 0 28px rgba(215,189,135,.25)}
+.site-header{border-bottom:1px solid rgba(215,189,135,.42);box-shadow:0 2px 20px rgba(13,54,38,.22)}
+.section,.tech,.sasha-section,.contact{border-color:rgba(215,189,135,.20)}
+.feature-card,.directory-card,.advertise-card,.pricing-card{background-image:linear-gradient(145deg,rgba(21,62,45,.24),rgba(95,43,51,.12),rgba(10,16,28,.92))}
+footer{border-top-color:rgba(215,189,135,.38)}
+@media(max-width:700px){main:before{top:76px;min-height:34px;font-size:8px;letter-spacing:1px;padding:7px 10px}.seasonal-greeting{font-size:8px;letter-spacing:.8px;gap:8px;max-width:100%}.hero:after{right:5%;top:22%;font-size:36px;letter-spacing:3px}}
