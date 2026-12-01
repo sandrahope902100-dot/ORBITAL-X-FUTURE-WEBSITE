@@ -30,3 +30,25 @@
 .report-status{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
 
 .sponsored-label{display:inline-block;margin:8px 0;padding:5px 8px;border:1px solid rgba(85,184,255,.45);border-radius:3px;color:#8ed1ff!important;background:rgba(85,184,255,.08);font:10px "DM Mono";letter-spacing:.7px;text-transform:uppercase}.directory-card .sponsored-label{margin:8px 0 0}
+
+
+/* ORBITAL X FUTURE — restrained festive season treatment */
+:root{--festive-gold:#d7bd87;--festive-evergreen:#17382f;--festive-cranberry:#63343c}
+body{background-image:radial-gradient(ellipse at 92% 4%,rgba(23,56,47,.20),transparent 28%),radial-gradient(ellipse at 3% 72%,rgba(99,52,60,.12),transparent 32%)}
+.site-header{border-bottom-color:rgba(215,189,135,.24);box-shadow:0 1px 0 rgba(23,56,47,.35)}
+.brand-mark{border-color:var(--festive-gold);color:var(--festive-gold);box-shadow:0 0 18px rgba(215,189,135,.12)}
+.brand b,nav a:hover,.email-link:hover{color:var(--festive-gold)}
+.nav-cta{border-color:rgba(215,189,135,.38)}
+.seasonal-greeting{display:inline-flex;align-items:center;gap:12px;margin:0 0 5px;padding:8px 13px;border:1px solid rgba(215,189,135,.28);border-radius:99px;background:linear-gradient(90deg,rgba(23,56,47,.42),rgba(99,52,60,.24));color:#e1d1ad;font:9px 'DM Mono',monospace;letter-spacing:1.35px}
+.seasonal-greeting span{color:var(--festive-gold);font-size:12px}
+.hero{background:radial-gradient(ellipse at 76% 48%,rgba(16,43,75,.94) 0,transparent 35%),radial-gradient(ellipse at 12% 88%,rgba(23,56,47,.18),transparent 30%),linear-gradient(120deg,#070b14,#091426 65%,#060a12)}
+.hero:after{content:"✦";position:absolute;right:8%;top:16%;color:rgba(215,189,135,.42);font-size:19px}
+.button{border-color:rgba(215,189,135,.58);background:linear-gradient(110deg,rgba(23,56,47,.45),rgba(215,189,135,.12));}
+.button span,.eyebrow{color:var(--festive-gold)}
+.feature-card,.directory-card,.advertise-card,.pricing-card{border-color:rgba(215,189,135,.20)}
+.feature-card:hover,.directory-card:hover,.advertise-card:hover{border-color:rgba(215,189,135,.42)}
+.pricing-disclaimer{border-color:rgba(215,189,135,.22);background:linear-gradient(110deg,rgba(23,56,47,.18),rgba(99,52,60,.08))}
+.status-dot{background:var(--festive-gold);box-shadow:0 0 10px rgba(215,189,135,.7)}
+.sasha-section{background:radial-gradient(ellipse at 23% 50%,#123354 0,transparent 35%),radial-gradient(ellipse at 90% 90%,rgba(23,56,47,.24),transparent 32%),#0b1321}
+footer{border-top-color:rgba(215,189,135,.22)}
+@media(max-width:700px){.seasonal-greeting{font-size:8px;letter-spacing:.8px;gap:8px;max-width:100%;}}
