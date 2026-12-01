@@ -1,4 +1,5 @@
 import http from "node:http";
+import { handlePublishingAdmin } from "./publishing-admin.js";
 import { URL } from "node:url";
 import { Buffer } from "node:buffer";
 import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
@@ -275,6 +276,7 @@ async function handle(req, res) {
     });
     return json(res, 200, { received: true });
   }
+  if (await handlePublishingAdmin(req, res, url, { supa, bodyJson })) return;
   return json(res, 404, { error: "Not found." });
 }
 
