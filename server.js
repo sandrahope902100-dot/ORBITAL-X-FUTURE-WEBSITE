@@ -157,7 +157,7 @@ async function handle(req, res) {
   if (req.method === "GET" && url.pathname === "/api/catalog") {
     if (!process.env.SUPABASE_URL || !(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)) return json(res, 200, { products: [] });
     const rows = await supa("/rest/v1/orbital_products?status=eq.published&select=slug,title,subtitle,description,price,currency,cover_path&order=created_at.desc");
-    const base = (process.env.SUPABASE_URL || "").replace(/\\/$/, "");
+    const base = process.env.SUPABASE_URL || "";
     const products = (rows || []).map(product => ({ ...product, cover_url: product.cover_path ? base + "/storage/v1/object/public/orbital-book-covers/" + product.cover_path.split("/").map(encodeURIComponent).join("/") : null }));
     return json(res, 200, { products });
   }
