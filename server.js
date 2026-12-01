@@ -53,7 +53,7 @@ function supaHeaders(extra = {}) {
   return headers;
 }
 async function supa(path, options = {}) {
-    const base = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+    const base = process.env.SUPABASE_URL || "";
   const response = await fetch(base + path, { ...options, headers: supaHeaders(options.headers || {}) });
   const text = await response.text();
   let data = null;
