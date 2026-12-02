@@ -50,6 +50,50 @@ main:before{content:"🎄  MERRY CHRISTMAS  ·  GIVE THE GIFT OF A GREAT STORY  
 footer{border-top-color:rgba(216,183,122,.4)}
 @media(max-width:620px){main:before{font-size:8px;letter-spacing:.7px;min-height:38px;padding:8px 10px}.seasonal-note{font-size:8px!important;letter-spacing:.07em;padding:11px 9px!important}}
 
+
+/* LANDSCAPE BOOKSTORE CARDS — portrait artwork stays unchanged */
+#catalogue-grid .card{
+  display:grid;
+  grid-template-columns:minmax(118px,158px) minmax(0,1fr);
+  grid-template-rows:auto auto auto;
+  align-items:center;
+  gap:10px 24px;
+  min-height:0;
+  padding:24px;
+}
+#catalogue-grid .book-cover{
+  grid-column:1;
+  grid-row:1 / span 3;
+  width:100%;
+  max-width:158px;
+  margin:0;
+  aspect-ratio:600/850;
+}
+#catalogue-grid .book-details{grid-column:2;grid-row:1;min-width:0}
+#catalogue-grid .buy-form{grid-column:2;grid-row:2;max-width:none;width:100%;margin-top:8px}
+#catalogue-grid .share-story{grid-column:2;grid-row:3;justify-self:start;margin-top:0}
+#catalogue-grid .card:not(:has(.book-cover)) .book-details,
+#catalogue-grid .card:not(:has(.book-cover)) .buy-form,
+#catalogue-grid .card:not(:has(.book-cover)) .share-story{grid-column:1 / -1}
+@media(max-width:620px){
+  #catalogue-grid .card{
+    grid-template-columns:minmax(88px,112px) minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    gap:8px 14px;
+    padding:16px;
+    text-align:left;
+  }
+  #catalogue-grid .book-cover{grid-column:1;grid-row:1 / span 3;width:100%;max-width:112px;margin:0;align-self:start}
+  #catalogue-grid .book-details{grid-column:2;grid-row:1}
+  #catalogue-grid .book-details h3{font-size:clamp(17px,4.7vw,22px);margin:7px 0}
+  #catalogue-grid .book-details p{font-size:12px;line-height:1.5}
+  #catalogue-grid .price{font-size:20px;margin:10px 0 0}
+  #catalogue-grid .buy-form{grid-column:2;grid-row:2;margin-top:2px}
+  #catalogue-grid .buy-form input{padding:10px;font-size:13px}
+  #catalogue-grid .buy-form button{width:100%;padding:11px 12px;font-size:12px}
+  #catalogue-grid .share-story{grid-column:2;grid-row:3;justify-self:start;padding:8px 11px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
