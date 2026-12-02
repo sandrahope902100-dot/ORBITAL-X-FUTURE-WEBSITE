@@ -60,7 +60,7 @@ $("bookForm").addEventListener("submit",async e=>{e.preventDefault();$("saveBook
  let coverPath=editing?.cover_path||null;const coverFile=$("cover").files[0];
  if(coverFile){if(!["image/jpeg","image/png","image/webp"].includes(coverFile.type))throw new Error("Choose a JPG, PNG or WebP cover image.");if(coverFile.size>5*1024*1024)throw new Error("Cover image must be 5 MB or smaller.");const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[coverFile.type];coverPath=slug+"."+ext;message("formMessage","Uploading cover image…");const {error}=await db.storage.from("orbital-book-covers").upload(coverPath,coverFile,{upsert:true,contentType:coverFile.type});if(error)throw error;}
  const body={title:$("title").value.trim(),slug,subtitle:$("subtitle").value.trim(),description:$("description").value.trim(),price:Number($("price").value),currency:$("currency").value,status:$("status").value,file_path:filePath,cover_path:coverPath,file_bucket:"orbital-publications",updated_at:new Date().toISOString()};
- if(!filePath)throw new Error("Upload the final PDF before saving.");
+ if(!filePath && body.status==="published")throw new Error("Upload the final PDF before publishing. You can save this book as a draft while preparing its cover.");
  const result=editing?await db.from("orbital_products").update(body).eq("id",editing.id):await db.from("orbital_products").insert(body);if(result.error)throw result.error;
  message("formMessage","Publication saved successfully.");await loadProducts();resetEditor();
  }catch(error){message("formMessage",error.message||"The publication could not be saved.");}finally{$("saveBook").disabled=false;}});
