@@ -28,9 +28,15 @@ function show(on){
  else clearFounderWorkspace();
 }
 function showMfaGate(){ clearFounderWorkspace();$("loginView").hidden=true;$("dashboardView").hidden=true;$("mfaGate").hidden=false; }
+function returnToPublishingAdmin(){
+ const target=new URLSearchParams(window.location.search).get("returnTo");
+ if(target==="/publishing/admin/"){window.location.replace(target);return true;}
+ return false;
+}
 async function openFounderDashboard(){
  $("mfaGate").hidden=true;show(true);
  await Promise.all([notes(),loadApps(),loadReports(),loadPaymentSettings()]);
+ returnToPublishingAdmin();
 }
 async function issueMfaChallenge(){
  const {data,error}=await db.auth.mfa.challenge({factorId:mfaFactorId});
