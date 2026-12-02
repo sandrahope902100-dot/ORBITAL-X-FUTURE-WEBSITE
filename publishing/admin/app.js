@@ -22,7 +22,7 @@ async function boot(){
   db.auth.onAuthStateChange((event,next)=>{if(event==="SIGNED_OUT"||!next){$("app").classList.add("hidden");$("gate").classList.remove("hidden");message("gateMessage","Your founder session ended. Sign in again.");}});
  }catch(error){message("gateMessage","Admin could not initialise: "+(error.message||"Please refresh and sign in again."));}
 }
-function resetEditor(){editing=null;$("bookForm").reset();$("editor").classList.add("hidden");$("fileState").textContent="A PDF is required before a publication can be saved.";$("coverPreviewWrap").classList.add("hidden");$("coverPreview").removeAttribute("src");}
+function resetEditor(){editing=null;$("bookForm").reset();$("editor").classList.add("hidden");$("fileState").textContent="A final PDF is required to publish. You can save a draft while preparing the cover.";$("coverPreviewWrap").classList.add("hidden");$("coverPreview").removeAttribute("src");}
 function editBook(p){editing=p;$("editorTitle").textContent="Edit publication";$("title").value=p.title||"";$("slug").value=p.slug||"";$("subtitle").value=p.subtitle||"";$("description").value=p.description||"";$("price").value=p.price??"";$("currency").value=p.currency||"USD";$("status").value=p.status||"draft";$("pdf").value="";$("cover").value="";showCover(p.cover_path);$("fileState").textContent=p.file_path?"Current PDF: "+p.file_path+" (choose a replacement if needed).":"No PDF attached yet.";$("editor").classList.remove("hidden");$("editor").scrollIntoView({behavior:"smooth"});}
 async function loadProducts(){
  const {data,error}=await db.from("orbital_products").select("*").order("created_at",{ascending:false});if(error)throw error;products=data||[];
