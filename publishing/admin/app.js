@@ -68,4 +68,29 @@ $("refreshOrders").addEventListener("click",()=>loadOrders().catch(e=>message("g
 $("refreshAnalytics").addEventListener("click",()=>loadAnalytics().catch(e=>message("analyticsMessage",e.message)));
 $("refreshReviews").addEventListener("click",()=>loadReviews().catch(e=>message("reviewMessage",e.message)));
 $("signOut").addEventListener("click",async()=>{await db.auth.signOut();location.reload();});
+async function saveComingSoonCover(slug,inputId,messageId){
+ const input=$(inputId),file=input.files?.[0];
+ if(!file){message(messageId,"Choose a cover image first.");return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){message(messageId,"Choose a JPG, PNG or WebP image no larger than 5 MB.");input.value="";return;}
+ const buttonId={ "the-woman-who-rose-again":"saveWomanCover","the-secrets-we-keep":"saveSecretsCover","one-more-chance":"saveChanceCover"}[slug];
+ const button=$(buttonId);button.disabled=true;message(messageId,"Preparing cover image…");
+ try{
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const context=canvas.getContext("2d");if(!context)throw new Error("Image editor could not start on this device.");
+  context.fillStyle="#ffffff";context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+  const jpg=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Could not convert this image.")),"image/jpeg",0.88));
+  message(messageId,"Uploading cover photo…");
+  const path="coming-soon/"+slug+".jpg";
+  const {error}=await db.storage.from("orbital-book-covers").upload(path,jpg,{upsert:true,contentType:"image/jpeg",cacheControl:"0"});
+  if(error)throw error;
+  message(messageId,"Cover photo saved. Refresh the storefront to see the change.");
+  input.value="";
+ }catch(error){message(messageId,error.message||"Cover photo could not be saved.");}
+ finally{button.disabled=false;}
+}
+$("saveWomanCover").addEventListener("click",()=>saveComingSoonCover("the-woman-who-rose-again","comingWomanCover","womanCoverMessage"));
+$("saveSecretsCover").addEventListener("click",()=>saveComingSoonCover("the-secrets-we-keep","comingSecretsCover","secretsCoverMessage"));
+$("saveChanceCover").addEventListener("click",()=>saveComingSoonCover("one-more-chance","comingChanceCover","chanceCoverMessage"));
 boot();
