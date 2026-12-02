@@ -1,5 +1,5 @@
 const SUPABASE_URL="https://xhjtvtnhimqjgdmrxbzf.supabase.co";
-const SUPABASE_KEY="sb_publishable_aNNnBlHcl-GMv3Mh5_UnCw";
+const SUPABASE_KEY="sb_publishable_aNNnBlHcl-GMv3Mh5_UnCwA_hZ7jUkxw";
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let db,session,products=[],editing=null;
