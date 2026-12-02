@@ -94,6 +94,24 @@ footer{border-top-color:rgba(216,183,122,.4)}
   #catalogue-grid .share-story{grid-column:2;grid-row:3;justify-self:start;padding:8px 11px;font-size:11px}
 }
 
+
+#catalogue-grid .reader-reviews{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;margin-top:4px;min-width:0}
+.review-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px}
+.review-head span,.review-note,.review-empty{color:var(--muted);font-size:11px}
+.review-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+.review-entry{border:1px solid var(--line);border-radius:10px;padding:10px;background:rgba(4,10,18,.35);font-size:12px}
+.review-entry p{font-size:12px;margin:5px 0 0;line-height:1.5}
+.review-stars{color:#e5c17c;letter-spacing:1px;margin-bottom:4px}
+.review-stars span{color:#64748b}
+.review-form{display:grid;gap:8px;margin-top:10px}
+.review-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.review-form input,.review-form select,.review-form textarea{width:100%;min-width:0;padding:10px 12px;border:1px solid #41556c;border-radius:9px;background:#080d18;color:#fff;font:inherit;font-size:12px}
+.review-form textarea{min-height:74px;resize:vertical}
+.review-form button{justify-self:start;margin:0;padding:10px 16px}
+.review-message{font-size:11px;color:#d8c38e;margin:0}
+.review-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
+.review-note{margin:2px 0 0}
+@media(max-width:620px){.review-fields{grid-template-columns:1fr}.review-form button{width:100%}}
 </style>
 </head>
 <body>
@@ -179,7 +197,7 @@ footer{border-top-color:rgba(216,183,122,.4)}
         const purchase = status.checkoutEnabled
           ? "<form class='buy-form' data-slug='" + esc(product.slug) + "'><label for='buyer-email-" + esc(product.slug) + "'>Email address for your order receipt</label><input id='buyer-email-" + esc(product.slug) + "' type='email' maxlength='254' autocomplete='email' required placeholder='you@example.com'><button type='submit'>Continue to secure PayPal checkout</button><p class='form-message' role='status' aria-live='polite'></p></form>"
           : "<div class='notice' style='margin-top:18px'><strong>Checkout is temporarily unavailable.</strong><br>We are completing payment setup. No payment will be taken at this time.</div>";
-        const coverPaths = {"when-the-island-listened":"/publishing/covers/when-the-island-listened.svg","the-woman-who-rose-again":"/publishing/covers/the-woman-who-rose-again.svg","the-secrets-we-keep":"/publishing/covers/the-secrets-we-keep.svg","one-more-chance":"/publishing/covers/one-more-chance.svg"}; const cover = product.cover_url || coverPaths[product.slug]; return "<article class='card'>" + (cover ? "<div class='book-cover'><img loading='lazy' src='" + cover + "' alt='Cover artwork for " + esc(product.title) + "'></div>" : "") + "<div class='book-details'><div class='tag'>✦ ORBITAL ORIGINAL · DIGITAL PDF</div><h3>" + esc(product.title) + "</h3><p>" + esc(product.subtitle || product.description || "") + "</p><div class='price'>" + price + "</div></div>" + purchase + share + "</article>";
+        const coverPaths = {"when-the-island-listened":"/publishing/covers/when-the-island-listened.svg","the-woman-who-rose-again":"/publishing/covers/the-woman-who-rose-again.svg","the-secrets-we-keep":"/publishing/covers/the-secrets-we-keep.svg","one-more-chance":"/publishing/covers/one-more-chance.svg"}; const cover = product.cover_url || (product.cover_path ? 'https://xhjtvtnhimqjgdmrxbzf.supabase.co/storage/v1/object/public/orbital-book-covers/' + product.cover_path.split('/').map(encodeURIComponent).join('/') : '') || coverPaths[product.slug]; return "<article class='card' data-product-id='" + esc(product.id) + "' data-product-slug='" + esc(product.slug) + "'>"; + (cover ? "<div class='book-cover'><img loading='lazy' src='" + cover + "' alt='Cover artwork for " + esc(product.title) + "'></div>" : "") + "<div class='book-details'><div class='tag'>✦ ORBITAL ORIGINAL · DIGITAL PDF</div><h3>" + esc(product.title) + "</h3><p>" + esc(product.subtitle || product.description || "") + "</p><div class='price'>" + price + "</div></div>" + purchase + share + "</article>";
       }).join("");
       grid.querySelectorAll(".share-story").forEach(button => button.addEventListener("click", async () => {
         const title = button.dataset.shareTitle;
@@ -222,5 +240,6 @@ footer{border-top-color:rgba(216,183,122,.4)}
   loadStore();
 })();
 </script>
+<script src="/publishing/storefront-engagement.js" defer></script>
 </body>
 </html>
