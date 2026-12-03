@@ -14,7 +14,7 @@
   async function recordVisit() {
     try {
       const today = new Date().toISOString().slice(0,10);
-      if (localStorage.getItem("orbital_visit_recorded") === today) return;
+      if (localStorage.getItem("orbital_visit_recorded_v2") === today) return;
       let visitorKey = localStorage.getItem("orbital_visitor_key");
       if (!visitorKey) {
         visitorKey = crypto.randomUUID();
@@ -27,7 +27,7 @@
         headers: {...headers, Prefer:"return=minimal"},
         body: JSON.stringify({visitor_key:visitorKey,path:"/publishing/",referrer_host:referrerHost})
       });
-      if (response.ok || response.status === 409) localStorage.setItem("orbital_visit_recorded", today);
+      if (response.ok || response.status === 409) localStorage.setItem("orbital_visit_recorded_v2", today);
     } catch {}
   }
 
