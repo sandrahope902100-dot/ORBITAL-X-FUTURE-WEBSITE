@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const SUPABASE_URL = "https://xhjtvtnhimqjgdmrxbzf.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_aNNnBlHcl-GMv3Mh5_UnCw";
+  const SUPABASE_KEY = "sb_publishable_aNNnBlHcl-GMv3Mh5_UnCwA_hZ7jUkxw";
   const headers = {
     apikey: SUPABASE_KEY,
     Authorization: "Bearer " + SUPABASE_KEY,
