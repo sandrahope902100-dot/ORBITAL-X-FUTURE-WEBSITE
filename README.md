@@ -10,11 +10,11 @@ Responsive static website for ORBITAL X FUTURE, an independent technology ventur
 - Auto-deploy: enabled on commits to main
 - Public contact: orbitalxfuture@gmail.com
 
-## Current launch status
+## Current launch status — 29 November 2026
 
-**Pre-launch only. Business applications remain closed. No payments are being accepted and no new business listings should be published.** The public form is intentionally disabled in `assets/directory.js` by `APPLICATIONS_OPEN=false`.
+**Controlled directory application intake is open.** Businesses may submit applications. The Founder can review, request changes, reject, or approve an application into `approved_pending_payment`. Approval does not publish a listing. Publication occurs only after payment instructions have been sent and the Founder independently confirms cleared payment through the protected workflow.
 
-The public website explains the venture, Sasha AI and the proposed directory. The directory UI and backend workflow are implemented, but this does not mean the service is ready to accept customers. The live Android/browser application submission and reporting journeys still require end-to-end acceptance testing before applications are opened.
+The live Supabase portal-readiness check returns true. Anonymous submissions are limited to applicant-controlled columns; anonymous visitors cannot read private submissions or set review, payment, or publication fields. A synthetic anonymous-role insert test succeeded inside a transaction that was rolled back, leaving no test record. Current database counts at this recheck: one rejected application and zero public listings. The real Android/Chrome application and Founder-dashboard journeys still require acceptance testing. Open intake is not proof that every customer-facing step is certified.
 
 ## ORBITAL PUBLISHING
 
@@ -65,7 +65,7 @@ These are pre-launch terms and still require jurisdiction-specific legal review 
 ## Security and privacy controls
 
 - Supabase Row Level Security is enabled on the exposed application tables.
-- While the application portal is open, public visitors can submit applications and reports but cannot read private submissions, reports or payment settings. Anonymous direct INSERT permission on business applications is currently revoked at the database level; reopening requires an explicit database permission change as well as the website launch switch.
+- While application intake is open, anonymous users receive column-level INSERT permission only for applicant-controlled fields. They cannot read private submissions, set review/payment/publication fields, update or delete applications, or publish listings. The database readiness function checks these boundaries.
 - Founder access is allowlisted to the verified founder identity and requires an AAL2 (MFA-verified) session for privileged operations.
 - Payment/review state changes run through founder-checked database functions; sensitive helper functions are in the private schema.
 - Public listing search returns only active, published profile fields.
@@ -87,7 +87,7 @@ The current Supabase security advisor has one warning: leaked-password protectio
 - Obtain appropriate Jamaica and target-market review of privacy, consumer, advertising, tax and business identity requirements.
 - Confirm that all operational email and refund handling can be delivered reliably.
 
-Do not open applications, accept payment, promise publication or announce paid availability until the launch blockers have been reviewed and the founder explicitly approves launch.
+Applications are open for controlled submission and Founder review. Do not promise publication, send payment instructions, accept payment, or announce paid availability until the remaining browser/device, payment-operations, privacy, abuse-protection and legal gates have been reviewed and the Founder explicitly approves those commercial steps.
 
 ## Sasha AI
 
