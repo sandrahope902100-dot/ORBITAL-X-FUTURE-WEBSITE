@@ -65,3 +65,10 @@ main:before{content:"✦  MERRY CHRISTMAS FROM ORBITAL X FUTURE  ·  IDEAS THAT 
 .feature-card,.directory-card,.advertise-card,.pricing-card{background-image:linear-gradient(145deg,rgba(21,62,45,.24),rgba(95,43,51,.12),rgba(10,16,28,.92))}
 footer{border-top-color:rgba(215,189,135,.38)}
 @media(max-width:700px){main:before{top:76px;min-height:34px;font-size:8px;letter-spacing:1px;padding:7px 10px}.seasonal-greeting{font-size:8px;letter-spacing:.8px;gap:8px;max-width:100%}.hero:after{right:5%;top:22%;font-size:36px;letter-spacing:3px}}
+
+/* Accessibility enhancements: visible keyboard focus, skip navigation and motion preferences */
+.skip-link{position:absolute;z-index:10000;top:8px;left:8px;transform:translateY(-160%);padding:12px 16px;background:#fff;color:#07111d!important;border:3px solid #d8b77a;border-radius:6px;font-size:16px;font-weight:800;text-decoration:none!important}
+.skip-link:focus{transform:translateY(0);outline:3px solid #65c7ff;outline-offset:3px}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #f2cf83!important;outline-offset:3px!important;scroll-margin-block:90px}
+:where(button,input,select,textarea){font:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
