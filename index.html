@@ -19,37 +19,107 @@
   <link rel="canonical" href="https://orbital-x-future.onrender.com/">
   <title>ORBITAL X FUTURE | AI Products, Software & Digital Publishing</title>
   <link rel="stylesheet" href="assets/styles.css">
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@graph":[
-      {
-        "@type":"Person",
-        "@id":"https://orbital-x-future.onrender.com/#founder",
-        "name":"Sasha-Lee Nugent",
-        "jobTitle":"Founder and Technology Entrepreneur",
-        "url":"https://orbital-x-future.onrender.com/#founder",
-        "description":"Jamaican technology entrepreneur and founder of ORBITAL X FUTURE.",
-        "knowsAbout":["Artificial intelligence","Software product development","Digital content creation","Customer service","Inside sales","Business administration"]
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://orbital-x-future.onrender.com/#founder",
+      "name": "Sasha-Lee Nugent",
+      "jobTitle": "Founder and Technology Entrepreneur",
+      "url": "https://orbital-x-future.onrender.com/#founder",
+      "description": "Jamaican entrepreneur and founder of ORBITAL X FUTURE."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://orbital-x-future.onrender.com/#organization",
+      "name": "ORBITAL X FUTURE",
+      "url": "https://orbital-x-future.onrender.com/",
+      "description": "An independent technology venture founded in Jamaica, developing AI products and digital experiences, and operating ORBITAL Publishing and an international business directory.",
+      "email": "orbitalxfuture@gmail.com",
+      "founder": {
+        "@id": "https://orbital-x-future.onrender.com/#founder"
       },
-      {
-        "@type":"Organization",
-        "@id":"https://orbital-x-future.onrender.com/#venture",
-        "name":"ORBITAL X FUTURE",
-        "url":"https://orbital-x-future.onrender.com/",
-        "description":"A Jamaican-founded independent technology venture developing AI products, software and digital publishing experiences.",
-        "email":"orbitalxfuture@gmail.com",
-        "founder":{"@id":"https://orbital-x-future.onrender.com/#founder"},
-        "subOrganization":{
-          "@type":"SoftwareApplication",
-          "name":"Sasha AI",
-          "applicationCategory":"AI assistant",
-          "url":"https://sasha-ai-ttk7.onrender.com/"
+      "subOrganization": [
+        {
+          "@type": "Organization",
+          "@id": "https://orbital-x-future.onrender.com/publishing/#organization",
+          "name": "ORBITAL Publishing",
+          "url": "https://orbital-x-future.onrender.com/publishing/",
+          "description": "An independent digital publishing imprint offering original fiction.",
+          "parentOrganization": {
+            "@id": "https://orbital-x-future.onrender.com/#organization"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://sasha-ai-ttk7.onrender.com/#software",
+          "name": "Sasha AI",
+          "url": "https://sasha-ai-ttk7.onrender.com/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "An AI assistant developed by ORBITAL X FUTURE. The current public version is a supervised demonstration prototype; business-specific integrations and commercial service features are not yet available."
         }
-      }
-    ]
-  }
-  </script>
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://orbital-x-future.onrender.com/#website",
+      "url": "https://orbital-x-future.onrender.com/",
+      "name": "ORBITAL X FUTURE",
+      "publisher": {
+        "@id": "https://orbital-x-future.onrender.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://orbital-x-future.onrender.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is ORBITAL X FUTURE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ORBITAL X FUTURE is an independent technology venture founded in Jamaica. It develops AI products and digital experiences and operates ORBITAL Publishing and an international business directory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Sasha AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sasha AI is an AI assistant product developed by ORBITAL X FUTURE. The current public version is a supervised demonstration prototype; business-specific integrations and commercial service features are not yet available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can a business apply to the directory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Businesses can submit the application form on the ORBITAL X FUTURE website. Every application is reviewed before approval. Payment instructions are sent only after approval, and a listing is published only after payment has been independently confirmed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does ORBITAL Publishing sell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ORBITAL Publishing offers original digital fiction. Available titles can be viewed in its online catalogue, with secure checkout and digital delivery for publications that are currently available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I contact ORBITAL X FUTURE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For business enquiries, partnerships, directory questions or publishing support, email orbitalxfuture@gmail.com."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -178,6 +248,18 @@
 <div class="form-honeypot" aria-hidden="true"><label>Leave empty<input name="company_fax" tabindex="-1" autocomplete="off"></label></div>
 <button id="applicationSubmit" type="submit" disabled>Submit application <span>↗</span></button><p id="applicationStatus" class="form-status" role="status" aria-live="polite">Checking application portal…</p></form>
       <a class="button" href="mailto:orbitalxfuture@gmail.com?subject=Business%20Directory%20Enquiry&body=Hello%20ORBITAL%20X%20FUTURE%2C%0A%0AI%20am%20interested%20in%20future%20business%20directory%20or%20promotional%20opportunities.%0A%0ABusiness%20name%3A%0ACountry%20%2F%20city%3A%0ABusiness%20category%3A%0AWebsite%20or%20public%20business%20profile%3A%0AInterested%20package%3A%0A%0AI%20understand%20that%20submitting%20an%20application%20does%20not%20guarantee%20approval.%20If%20approved%2C%20payment%20instructions%20will%20be%20sent%20by%20email.%0A%0AThank%20you.">Register your interest <span>↗</span></a>
+    </section>
+
+    <section class="section tech" id="frequently-asked-questions" aria-labelledby="faq-heading">
+      <p class="eyebrow">10 / QUICK ANSWERS</p>
+      <h2 id="faq-heading">Frequently asked <span>questions.</span></h2>
+      <div class="faq-list" style="max-width:900px;margin-top:28px;display:grid;gap:12px">
+        <details class="feature-card" style="min-height:0;padding:22px"><summary style="cursor:pointer;font-weight:800">What is ORBITAL X FUTURE?</summary><p>ORBITAL X FUTURE is an independent technology venture founded in Jamaica. It develops AI products and digital experiences and operates ORBITAL Publishing and an international business directory.</p></details>
+        <details class="feature-card" style="min-height:0;padding:22px"><summary style="cursor:pointer;font-weight:800">What is Sasha AI?</summary><p>Sasha AI is an AI assistant product developed by ORBITAL X FUTURE. The current public version is a supervised demonstration prototype; business-specific integrations and commercial service features are not yet available.</p></details>
+        <details class="feature-card" style="min-height:0;padding:22px"><summary style="cursor:pointer;font-weight:800">How can a business apply to the directory?</summary><p>Businesses can submit the application form on this website. Every application is reviewed before approval. Payment instructions are sent only after approval, and a listing is published only after payment has been independently confirmed.</p></details>
+        <details class="feature-card" style="min-height:0;padding:22px"><summary style="cursor:pointer;font-weight:800">What does ORBITAL Publishing sell?</summary><p>ORBITAL Publishing offers original digital fiction. Available titles can be viewed in its online catalogue, with secure checkout and digital delivery for publications that are currently available.</p></details>
+        <details class="feature-card" style="min-height:0;padding:22px"><summary style="cursor:pointer;font-weight:800">How do I contact ORBITAL X FUTURE?</summary><p>For business enquiries, partnerships, directory questions or publishing support, email orbitalxfuture@gmail.com.</p></details>
+      </div>
     </section>
     <section class="contact section" id="contact">
       <p class="eyebrow">09 / CONNECT</p><h2>Have an idea<br>for the future?</h2><p>We welcome conversations about technology, AI and digital collaboration.</p>
